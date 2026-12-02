@@ -6,10 +6,37 @@
 		"mac": "*",
 		"ios": "*"
 	},
-	"version": "v1.0.0",
+	"version": "v1.1.0",
 	"id": "yourname.graphics-info",
-	"name": "Graphics Info",
-	"developer": "graphics",
-	"description": "Adds a button to the main menu that shows your current graphics settings.",
-	"tags": ["utility", "interface"]
+	"name": "Graphics Settings",
+	"developer": "yourname",
+	"description": "Adds a Graphics button to the Settings screen to change graphics options.",
+	"tags": ["utility", "interface"],
+	"settings": {
+		"show-fps": {
+			"type": "bool",
+			"name": "Show FPS counter",
+			"description": "Shows the FPS counter on screen.",
+			"default": false
+		},
+		"use-fps-cap": {
+			"type": "bool",
+			"name": "Use custom FPS cap",
+			"description": "Turn this on to use the FPS cap below.",
+			"default": false
+		},
+		"fps-cap": {
+			"type": "int",
+			"name": "FPS cap",
+			"description": "Frame rate limit.",
+			"default": 60,
+			"min": 15,
+			"max": 240,
+			"control": {
+				"slider": true,
+				"input": true,
+				"arrows": true
+			}
+		}
+	}
 }
