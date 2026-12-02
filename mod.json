@@ -1,0 +1,15 @@
+{
+	"geode": "4.0.0",
+	"gd": {
+		"win": "*",
+		"android": "*",
+		"mac": "*",
+		"ios": "*"
+	},
+	"version": "v1.0.0",
+	"id": "yourname.graphics-info",
+	"name": "Graphics Info",
+	"developer": "yourname",
+	"description": "Adds a button to the main menu that shows your current graphics settings.",
+	"tags": ["utility", "interface"]
+}
