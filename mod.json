@@ -7,9 +7,9 @@
 		"ios": "*"
 	},
 	"version": "v1.1.0",
-	"id": "yourname.graphics-info",
+	"id": "graphics.graphics-info",
 	"name": "Graphics Settings",
-	"developer": "yourname",
+	"developer": "graphics",
 	"description": "Adds a Graphics button to the Settings screen to change graphics options.",
 	"tags": ["utility", "interface"],
 	"settings": {
