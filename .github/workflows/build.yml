@@ -1,0 +1,25 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    name: Build (Android 64-bit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: Android64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphics-info-android64
+          path: ${{ steps.build.outputs.build-output }}
