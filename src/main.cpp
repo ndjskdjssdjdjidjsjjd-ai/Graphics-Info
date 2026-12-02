@@ -1,6 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <cmath>
+#include <string>
 
 using namespace geode::prelude;
 
@@ -8,6 +9,10 @@ static std::string qualityName(float scale) {
     if (scale >= 3.5f) return "High (UHD)";
     if (scale >= 1.5f) return "Medium (HD)";
     return "Low (SD)";
+}
+
+static std::string whole(double v) {
+    return std::to_string(static_cast<int>(std::lround(v)));
 }
 
 class $modify(GfxMenuLayer, MenuLayer) {
@@ -35,19 +40,14 @@ class $modify(GfxMenuLayer, MenuLayer) {
         auto frame = director->getOpenGLView()->getFrameSize();
         float scale = director->getContentScaleFactor();
         double interval = director->getAnimationInterval();
-        int fps = interval > 0 ? static_cast<int>(std::round(1.0 / interval)) : 0;
+        int fps = interval > 0 ? static_cast<int>(std::lround(1.0 / interval)) : 0;
 
-        auto text = fmt::format(
-            "<cy>Screen size:</c> {} x {} px\n"
-            "<cy>Game view:</c> {:.0f} x {:.0f}\n"
-            "<cy>Texture quality:</c> {} (x{:.0f})\n"
-            "<cy>FPS cap:</c> {}",
-            static_cast<int>(frame.width), static_cast<int>(frame.height),
-            win.width, win.height,
-            qualityName(scale), scale,
-            fps
-        );
+        std::string text =
+            "<cy>Screen size:</c> " + whole(frame.width) + " x " + whole(frame.height) + " px\n" +
+            "<cy>Game view:</c> " + whole(win.width) + " x " + whole(win.height) + "\n" +
+            "<cy>Texture quality:</c> " + qualityName(scale) + " (x" + whole(scale) + ")\n" +
+            "<cy>FPS cap:</c> " + std::to_string(fps);
 
-        FLAlertLayer::create("Graphics Info", text, "OK")->show();
+        FLAlertLayer::create("Graphics Info", text.c_str(), "OK")->show();
     }
 };
