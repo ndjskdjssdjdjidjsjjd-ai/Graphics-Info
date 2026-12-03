@@ -1,37 +1,47 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/OptionsLayer.hpp>
-#include <Geode/modify/MenuLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
 
-static void applyGraphics() {
-    auto mod = Mod::get();
-    CCDirector::get()->setDisplayStats(mod->getSettingValue<bool>("show-fps"));
+// 0 = Low, 1 = Medium, 2 = High
+static int indexFromName(std::string const& q) {
+    if (q == "Low") return 0;
+    if (q == "High") return 2;
+    return 1;
+}
 
-    if (mod->getSettingValue<bool>("use-fps-cap")) {
-        auto fps = mod->getSettingValue<int64_t>("fps-cap");
-        if (fps > 0) {
-            CCApplication::sharedApplication()->setAnimationInterval(
-                1.0 / static_cast<double>(fps)
-            );
-        }
-    }
+static std::string nameFromIndex(int i) {
+    if (i <= 0) return "Low";
+    if (i >= 2) return "High";
+    return "Medium";
+}
+
+// The game's current quality, worked out from its content scale (1 / 2 / 4)
+static int currentIndex() {
+    float s = CCDirector::get()->getContentScaleFactor();
+    if (s >= 3.5f) return 2;
+    if (s >= 1.5f) return 1;
+    return 0;
 }
 
 $execute {
-    listenForSettingChanges<bool>("show-fps", [](bool) { applyGraphics(); });
-    listenForSettingChanges<bool>("use-fps-cap", [](bool) { applyGraphics(); });
-    listenForSettingChanges<int64_t>("fps-cap", [](int64_t) { applyGraphics(); });
-}
+    listenForSettingChanges<std::string>("texture-quality", [](std::string q) {
+        auto gm = GameManager::get();
+        // Works out how the game numbers its qualities, so it stays correct
+        int offset = gm->m_texQuality - currentIndex();
+        int wanted = offset + indexFromName(q);
+        if (gm->m_texQuality == wanted) return;
 
-class $modify(GfxMenuLayer, MenuLayer) {
-    bool init() {
-        if (!MenuLayer::init()) return false;
-        applyGraphics();
-        return true;
-    }
-};
+        gm->m_texQuality = wanted;
+        gm->doQuickSave();
+        FLAlertLayer::create(
+            "Graphics",
+            "Texture quality saved. Restart the game to apply it.",
+            "OK"
+        )->show();
+    });
+}
 
 class $modify(GfxOptionsLayer, OptionsLayer) {
     void customSetup() {
@@ -54,6 +64,10 @@ class $modify(GfxOptionsLayer, OptionsLayer) {
     }
 
     void onGraphics(CCObject*) {
+        // Show the game's current quality in the dropdown before opening it
+        Mod::get()->setSettingValue<std::string>(
+            "texture-quality", nameFromIndex(currentIndex())
+        );
         openSettingsPopup(Mod::get());
     }
 };
