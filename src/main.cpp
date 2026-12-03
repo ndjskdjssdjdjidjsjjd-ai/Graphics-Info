@@ -28,7 +28,6 @@ static int currentIndex() {
 $execute {
     listenForSettingChanges<std::string>("texture-quality", [](std::string q) {
         auto gm = GameManager::get();
-        // Works out how the game numbers its qualities, so it stays correct
         int offset = gm->m_texQuality - currentIndex();
         int wanted = offset + indexFromName(q);
         if (gm->m_texQuality == wanted) return;
@@ -64,7 +63,6 @@ class $modify(GfxOptionsLayer, OptionsLayer) {
     }
 
     void onGraphics(CCObject*) {
-        // Show the game's current quality in the dropdown before opening it
         Mod::get()->setSettingValue<std::string>(
             "texture-quality", nameFromIndex(currentIndex())
         );
