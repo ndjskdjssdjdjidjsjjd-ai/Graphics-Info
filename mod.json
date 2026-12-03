@@ -7,9 +7,9 @@
 		"ios": "*"
 	},
 	"version": "v1.2.0",
-	"id": "Graphics.graphics-info",
+	"id": "graphics.graphics-info",
 	"name": "Graphics Settings",
-	"developer": "Graphics",
+	"developer": "graphics",
 	"description": "Adds a Graphics button to the Settings screen to change texture quality.",
 	"tags": ["utility", "interface"],
 	"settings": {
