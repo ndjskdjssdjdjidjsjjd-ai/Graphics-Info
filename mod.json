@@ -6,37 +6,19 @@
 		"mac": "*",
 		"ios": "*"
 	},
-	"version": "v1.1.0",
-	"id": "graphics.graphics-info",
+	"version": "v1.2.0",
+	"id": "Graphics.graphics-info",
 	"name": "Graphics Settings",
-	"developer": "graphics",
-	"description": "Adds a Graphics button to the Settings screen to change graphics options.",
+	"developer": "Graphics",
+	"description": "Adds a Graphics button to the Settings screen to change texture quality.",
 	"tags": ["utility", "interface"],
 	"settings": {
-		"show-fps": {
-			"type": "bool",
-			"name": "Show FPS counter",
-			"description": "Shows the FPS counter on screen.",
-			"default": false
-		},
-		"use-fps-cap": {
-			"type": "bool",
-			"name": "Use custom FPS cap",
-			"description": "Turn this on to use the FPS cap below.",
-			"default": false
-		},
-		"fps-cap": {
-			"type": "int",
-			"name": "FPS cap",
-			"description": "Frame rate limit.",
-			"default": 60,
-			"min": 15,
-			"max": 240,
-			"control": {
-				"slider": true,
-				"input": true,
-				"arrows": true
-			}
+		"texture-quality": {
+			"type": "string",
+			"name": "Texture quality",
+			"description": "Low, Medium or High. Restart the game to apply.",
+			"default": "Medium",
+			"one-of": ["Low", "Medium", "High"]
 		}
 	}
 }
